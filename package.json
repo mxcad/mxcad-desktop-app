@@ -1,0 +1,85 @@
+{
+  "name": "mxcad-desktop-app",
+  "version": "1.0.0",
+  "description": "mxcad-app 本地桌面 CAD：Electron(TS) 壳 + 内置 1337 服务(MxDrawServer) + 内置转换引擎(mxcadassembly)，开箱可直接二开与打包",
+  "private": true,
+  "main": "dist-electron/main.js",
+  "engines": {
+    "node": ">=18.18"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "typecheck": "tsc --noEmit",
+    "start": "electron .",
+    "check:trial": "node test/scripts/check-trial.mjs",
+    "dist:win": "npm run build && electron-builder --win"
+  },
+  "dependencies": {
+    "mxcad-app": "*"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "electron": "^33.3.1",
+    "electron-builder": "^25.1.8",
+    "typescript": "^5.7.2",
+    "vite": "^5.4.11",
+    "vite-plugin-electron": "^0.28.7"
+  },
+  "build": {
+    "appId": "com.mxdraw.mxcad.app",
+    "productName": "MxCAD Desktop App",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**",
+      "dist-electron/**",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "backend/mxcad",
+        "to": "mxcad"
+      },
+      {
+        "from": "backend/mxcadserver",
+        "to": "mxcadserver"
+      }
+    ],
+    "asar": true,
+    "fileAssociations": [
+      {
+        "ext": "dwg",
+        "name": "Mx DWG Drawing",
+        "role": "Editor"
+      },
+      {
+        "ext": "dxf",
+        "name": "Mx DXF Drawing",
+        "role": "Editor"
+      },
+      {
+        "ext": "mxweb",
+        "name": "Mx MXWEB Drawing",
+        "role": "Editor"
+      }
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "signAndEditExecutable": false,
+      "artifactName": "${productName}-${version}-win-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "shortcutName": "MxCAD Desktop App",
+      "createDesktopShortcut": true,
+      "deleteAppDataOnUninstall": false,
+      "differentialPackage": false
+    }
+  }
+}

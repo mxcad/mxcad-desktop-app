@@ -1,0 +1,103 @@
+调用mxcadassembly.exe，按图框进行图纸剪切
+var data = {
+   cmd:"frameCut2",
+   file:"D:/Test/testcut.dwg",
+   tkname:"1横20200521",
+   outtype:".dwg"
+};
+axios({
+   method: "post",
+   url: "http://localhost:1337/users/mxservicecode",
+   data 
+}).then((ret) => {
+   console.log(ret.data)
+   alert(JSON.stringify(ret.data))
+}).catch((err)=>{alert("网络错误") })
+
+
+
+调用mxcadassembly.exe，按图框进行图纸剪切输出成pdf
+var data = {
+   cmd:"frameCut2",
+   file:"D:/Test/testcut.dwg",
+   tkname:"1横20200521",
+   outtype:".pdf",
+   width:"5000",
+   height:"3000"
+};
+axios({
+   method: "post",
+   url: "http://localhost:1337/users/mxservicecode",
+   data 
+}).then((ret) => {
+   console.log(ret.data)
+   alert(JSON.stringify(ret.data))
+}).catch((err)=>{alert("网络错误") })
+
+
+调用mxcadassembly.exe，按图框进行图纸剪切输出成mxweb
+var data = {
+   cmd:"frameCut2",
+   file:"D:/Test/testcut.dwg",
+   tkname:"1横20200521",
+   outtype:".mxweb"
+};
+axios({
+   method: "post",
+   url: "http://localhost:1337/users/mxservicecode",
+   data 
+}).then((ret) => {
+   console.log(ret.data)
+   alert(JSON.stringify(ret.data))
+}).catch((err)=>{alert("网络错误") })
+
+
+调用mxcadassembly.exe，把dwg转成svg
+var data = {
+   srcpath:"D:/Test/123.dwg",
+   outname:"123.svg"
+};
+axios({
+  method: "post",
+  url: "http://localhost:1337/mxcad/convert",
+  data 
+}).then((ret) => {
+    console.log(ret.data)
+    alert(JSON.stringify(ret.data))
+}).catch((err)=>{alert("网络错误") })
+
+
+工具下载：http://www.mxdraw3d.com/download/Bin_Release_tool.7z
+调用Release\tool\MxWebDwg2Jpg.exe，把dwg转成jpg
+var data = {
+   cmd:"cadtojpg",
+   param:"file=D:/Test/1.dwg width=1000 height=0 background_color=0xFFFFFF"
+};
+axios({
+   method: "post",
+   url: "http://localhost:1337/users/tools",
+data 
+}).then((ret) => {
+   console.log(ret.data)
+   alert(JSON.stringify(ret.data))
+}).catch((err)=>{alert("网络错误") })
+
+
+调用Release\MxGis\MxGis.exe，下载地图
+var data = {
+   url:"https://gac-geo.googlecnapps.cn/maps/vt?lyrs=s&x={x}&y={y}&z={z}",
+   polygon:[12696247.386205222,2575693.0183920297,12698634.461915078,2577296.09244433],
+   zoom:18,
+   auto_close:false,
+   no_repeated_download:true,
+   download_dir:"home_path",
+   thread_count:30,
+};
+axios({
+   method: "post",
+   url: "http://localhost:1337/users/mxgis/download",
+   data 
+}).then((ret) => {
+   console.log(ret.data)
+   alert(JSON.stringify(ret.data))
+}).catch((err)=>{alert("网络错误") })

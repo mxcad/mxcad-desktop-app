@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MxCAD Desktop App</title>
+    <style>
+      /* 全屏形态：页面本身绝不滚动（mxcad-app 只锁了 html 的纵向滚动，
+         body 默认 margin/白底会漏出白边与滚动条），内部面板滚动不受影响 */
+      html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden !important; background: #000; }
+      /* 窗口三钮为渲染层自绘（src/window-buttons.ts，官方桌面分支同型），无需给原生钮让位 */
+    </style>
+  </head>
+  <body>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

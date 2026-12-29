@@ -1,42 +1,42 @@
 # MxCAD Desktop App
 
-基于 **mxcad-app（npm 最新版）** 的本地桌面 CAD 完整工程：Electron(TS) 壳 + 内置 1337 服务 + 内置转换引擎，开箱即可二开、打包出**离线可直接使用**的桌面 CAD。
+A complete local desktop CAD project based on **mxcad-app (latest npm version)**: Electron (TS) shell + built-in 1337 service + built-in conversion engine. Ready for secondary development out of the box, and can be packaged into an **offline, directly usable** desktop CAD.
 
-## 四件套（全部同批试用包，版本匹配）
+## Four Components (All from the Same Trial Package Batch, Version-Matched)
 
-| 部件 | 位置 | 作用 |
+| Component | Location | Purpose |
 |---|---|---|
-| Electron 壳（TS） | `src/electron/` `src/common/` | 窗口、内置服务生命周期、app:// 协议、文件关联、OS 集成 |
-| mxcad-app 前端 | npm `mxcad-app`（安装即最新） | 完整 CAD 应用（wasm 内核 + 全部 UI/命令） |
-| 内置 1337 服务 | `backend/mxcadserver/`（运行）+ `backend/mxcadserver_src_tsweb/`（源码） | 前端服务链（上传/转 mxweb/存 dwg/打印 PDF/裁剪…），Electron 自动拉起与回收 |
-| 本地转换引擎 | `backend/mxcad/`（mxcadassembly.exe + fonts） | dwg/dxf → mxweb 本地转换，无需任何外部服务 |
+| Electron shell (TS) | `src/electron/` `src/common/` | Window, built-in service lifecycle, app:// protocol, file association, OS integration |
+| mxcad-app frontend | npm `mxcad-app` (latest upon install) | Complete CAD application (wasm kernel + all UI/commands) |
+| Built-in 1337 service | `backend/mxcadserver/` (runtime) + `backend/mxcadserver_src_tsweb/` (source) | Frontend service chain (upload / convert to mxweb / save dwg / print PDF / crop...), automatically launched and cleaned up by Electron |
+| Local conversion engine | `backend/mxcad/` (mxcadassembly.exe + fonts) | Local dwg/dxf → mxweb conversion, no external service required |
 
-用户拿到的安装包**不依赖任何外部部署**：桌面端启动时自动在本机拉起 1337 服务（端口被占自动协商 1337–1351），mxcad-app 前端对其调用零感知、零接管。
+The installer users receive **does not depend on any external deployment**: when the desktop app starts, it automatically launches the 1337 service locally (if the port is occupied, it automatically negotiates 1337–1351). The mxcad-app frontend has zero awareness of and zero intervention in this.
 
-## 快速上手
-
-```bash
-npm install          # 安装依赖（含 electron，慢可走镜像，见教程）
-npm run check:trial  # 试用自检：转换引擎 code:0 即可开工
-npm run dev          # 开发模式（http://localhost:5183，Electron 窗口自动弹出）
-npm run build        # 前端生产构建 -> dist/
-npm run dist:win     # 打包 -> release/ 下 nsis 安装包
-npm run typecheck    # TS 全量类型检查
-```
-
-一键冒烟（自动验证 打开图纸/实体渲染/另存 dwg/打印 PDF/转 mxweb 全链路）：
+## Quick Start
 
 ```bash
-bash test/smoke/smoke-dev.sh    # dev 态
-bash test/smoke/smoke-pack.sh   # 打包态（构建 + win-unpacked 实跑）
+npm install          # Install dependencies (including electron; use a mirror if slow, see tutorial)
+npm run check:trial  # Trial self-check: conversion engine code:0 means ready to go
+npm run dev          # Development mode (http://localhost:5183, Electron window opens automatically)
+npm run build        # Frontend production build -> dist/
+npm run dist:win     # Package -> nsis installer under release/
+npm run typecheck    # Full TS type check
 ```
 
-产物：`release/MxCAD Desktop App-1.0.0-win-x64.exe`（nsis 安装包）。
+One-click smoke test (automatically verifies the full chain: open drawing / entity rendering / save as dwg / print PDF / convert to mxweb):
 
-## ⚠️ 试用期限
+```bash
+bash test/smoke/smoke-dev.sh    # dev mode
+bash test/smoke/smoke-pack.sh   # packaged mode (build + actual run of win-unpacked)
+```
 
-`backend/mxcad`、`backend/mxcadserver`、mxcad-app wasm 均为 **20261227 试用包**（试用期 600 天）。到期表现：转换/内核拒绝工作。续期办法与三包配套替换规则见 [二开教程.md](./二开教程.md) 第 8 节。
+Output: `release/MxCAD Desktop App-1.0.0-win-x64.exe` (nsis installer).
 
-## 二开入口
+## ⚠️ Trial Period
 
-完整机制说明、二次开发指南（自定义命令 / 改 UI / 加服务端接口 / 扩展 IPC）、契约清单、FAQ 见 **[二开教程.md](./二开教程.md)**。
+`backend/mxcad`, `backend/mxcadserver`, and the mxcad-app wasm are all **20261227 trial packages** (600-day trial period). Upon expiration: conversion/kernel will refuse to work. For renewal methods and the matching replacement rules for the three packages, see Section 8 of [二开教程.md](./二开教程.md).
+
+## Secondary Development Entry Points
+
+For complete mechanism descriptions, secondary development guides (custom commands / UI modification / adding server-side APIs / extending IPC), contract lists, and FAQ, see **[二开教程.md](./二开教程.md)**.

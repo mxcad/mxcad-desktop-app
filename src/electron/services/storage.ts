@@ -16,7 +16,9 @@ export const paths = {
   logs: path.join(workspace, "logs"),
   portFile: path.join(workspace, "server-port.json"),
   // 内置只读资源：dev=工程 backend/；打包=安装目录 resources/（extraResources 落点）
-  converterDir: isDev ? path.join(projectRoot, "backend", "mxcad") : path.join(process.resourcesPath, "mxcad"),
+  converterDir: isDev
+    ? path.join(projectRoot, "backend", "mxcad", "bin")
+    : path.join(process.resourcesPath, "mxcad", "bin"),
   serverDir: isDev ? path.join(projectRoot, "backend", "mxcadserver") : path.join(process.resourcesPath, "mxcadserver"),
   distDir: path.join(projectRoot, "dist"), // 打包后在 asar 内，node fs 可透明读取
   mxServerConfigSrc: path.join(projectRoot, "dist", "mxcadAppAssets", "mxServerConfig.json"),

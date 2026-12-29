@@ -1,5 +1,5 @@
 // 内置 1337 服务（MxDrawServer）生命周期托管：
-// 启动(自带 node) → 端口探测/探活 → 崩溃重启一次 → 退出连子树一起回收。
+// 启动(系统 Node：PATH 上的 node，可用 MX_NODE_EXE 指定) → 端口探测/探活 → 崩溃重启一次 → 退出连子树一起回收。
 // 配置全部经环境变量注入（backend/mxcadserver/ini.js 的 [MX-PATCH] 消费）。
 import { spawn, ChildProcess, spawnSync } from "node:child_process";
 import net from "node:net";
@@ -48,7 +48,7 @@ async function pickPort(): Promise<number> {
 
 function spawnOnce(p: number): Promise<void> {
   return new Promise((resolve, reject) => {
-    const nodeExe = path.join(paths.serverDir, "nodejs", "node.exe");
+    const nodeExe = process.env.MX_NODE_EXE || "node"; // 系统安装的 Node.js（PATH）
     const appJs = path.join(paths.serverDir, "app.js");
     logSink = fs.createWriteStream(path.join(paths.logs, "server-stdout.log"), { flags: "a" });
     const c = spawn(nodeExe, [appJs], {
@@ -64,7 +64,10 @@ function spawnOnce(p: number): Promise<void> {
     });
     c.stdout?.pipe(logSink);
     c.stderr?.pipe(logSink);
-    c.on("error", (e) => reject(e));
+    c.on("error", (e: any) => {
+      if (e?.code === "ENOENT") logLine("[server] 未找到系统 Node.js：请安装 Node.js（≥18）并确保 node 在 PATH，或设置环境变量 MX_NODE_EXE");
+      reject(e);
+    });
     c.on("close", (code) => {
       logLine(`[server] 进程退出 code=${code}`);
       if (!stopping && restarts < 1) {
@@ -102,6 +105,10 @@ export const cadServer = {
   },
   async start(): Promise<number> {
     ensureDirs();
+    const probe = spawnSync(process.env.MX_NODE_EXE || "node", ["--version"], { windowsHide: true });
+    if (probe.error || probe.status !== 0) {
+      throw new Error("未找到系统 Node.js：请先安装 Node.js（≥18），确保命令行 node 可用（或用环境变量 MX_NODE_EXE 指定 node 路径）");
+    }
     currentPort = await pickPort();
     writePortFile(currentPort);
     logLine(`[server] 启动 port=${currentPort} dir=${paths.serverDir}`);

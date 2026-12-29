@@ -1,0 +1,23 @@
+{
+  "name": "mxcadserver",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MxDrawServer 运行包（本工程自造 package.json：直接依赖+锁死随包版本）",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "dependencies": {
+    "async": "3.2.4",
+    "body-parser": "1.20.1",
+    "cookie-parser": "1.4.6",
+    "date-format": "4.0.14",
+    "ejs": "3.1.9",
+    "express": "4.18.2",
+    "express-session": "1.17.3",
+    "log4js": "0.6.38",
+    "multer": "1.4.5-lts.1",
+    "mysql": "2.18.1",
+    "node-uuid": "1.4.8",
+    "request": "2.88.2"
+  }
+}

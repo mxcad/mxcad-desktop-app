@@ -3,6 +3,7 @@
 # MX_SMOKE_LOG 指定确定性日志落点，避免打包后 userData 路径漂移
 set -u
 cd "$(dirname "$0")/../.."
+command -v node >/dev/null || { echo "!! 打包冒烟需要系统 Node.js（内置服务用它启动）"; exit 1; }
 export ELECTRON_MIRROR=https://npmmirror.com/mirrors/electron/
 echo "===== build ====="
 npx vite build 2>&1 | tail -3

@@ -41,7 +41,7 @@ npm run install:converter -- --force  # 强制重新下载
 - 整体跳过引擎下载：设环境变量 `MXCONVERTER_SKIP=1`（后续可再设 `MXCONVERTER_URL` 指向内网镜像跑 `install:converter`，或按[二开教程.md](./二开教程.md)第 8 节整目录替换 `backend/mxcad`）；
 - 换下载地址：设 `MXCONVERTER_URL=<你的镜像地址>`；强制重下也可用 `MXCONVERTER_FORCE=1`。
 
-> 下载来的 `mxcadassembly.exe`、`mxcad_ini.json` 已进 `.gitignore`，不入库（exe ~35 MB）；zip 下到系统临时目录、解压后自动删除。
+> 下载来的 `mxcadassembly.exe`、`mxcad_ini.json` 已进 `.gitignore`，不入库（exe ~35 MB）；zip 下到系统临时目录、解压后自动删除。解压由 devDependency `extract-zip` 完成（专为解开下载的 `mxcadassembly.zip` 而引入，随 `npm install` 装好，无需单独处理）。
 
 ## 快速上手
 

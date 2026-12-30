@@ -11,14 +11,14 @@
     "postinstall": "node scripts/install-converter.mjs && cd backend/mxcadserver && npm install",
     "install:converter": "node scripts/install-converter.mjs",
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && node scripts/strip-mxcad-assets.mjs",
     "typecheck": "tsc --noEmit",
     "start": "electron .",
     "check:trial": "node test/scripts/check-trial.mjs",
     "dist:win": "npm run build && electron-builder --win"
   },
   "dependencies": {
-    "mxcad-app": "*"
+    "mxcad-app": "^1.0.89"
   },
   "devDependencies": {
     "@types/node": "^22.10.0",

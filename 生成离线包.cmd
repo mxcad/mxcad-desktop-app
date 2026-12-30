@@ -43,6 +43,10 @@ echo [5/5] backend\mxcadserver\node_modules
 robocopy "%SRC%backend\mxcadserver\node_modules" "%DST%\backend\mxcadserver\node_modules" /MIR /NFL /NDL /NJH /NJS /NP /R:1 /W:1
 if errorlevel 8 (echo ROBOCOPY FAILED: mxcadserver node_modules & exit /b 1)
 
+echo [post] trim mxcad-app dist (*.gz unused at runtime; unused wasm variants, keep 2d-st)
+for /d %%D in ("%DST%\node_modules\mxcad-app\dist\mxcadAppAssets\wasm\2d" "%DST%\node_modules\mxcad-app\dist\mxcadAppAssets\wasm\2d-x64" "%DST%\node_modules\mxcad-app\dist\mxcadAppAssets\wasm\2d-x64-st") do rd /s /q "%%~D" 2>nul
+powershell -NoProfile -Command "Get-ChildItem -LiteralPath '%DST%\node_modules\mxcad-app\dist' -Recurse -File -Filter *.gz | Remove-Item -Force"
+
 echo [post] trim electron locales (keep en-US + zh-CN)
 powershell -NoProfile -Command "Get-ChildItem -LiteralPath '%DST%\node_modules\electron\dist\locales' -Filter *.pak | Where-Object { $_.Name -ne 'en-US.pak' -and $_.Name -ne 'zh-CN.pak' } | Remove-Item -Force"
 

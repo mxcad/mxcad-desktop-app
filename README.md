@@ -73,10 +73,6 @@ bash test/smoke/smoke-pack.sh   # 打包态（构建 + win-unpacked 实跑）
 
 产物：`release/MxCAD Desktop App-1.0.0-win-x64.exe`（nsis 安装包）。
 
-## ⚠️ 试用期限
-
-`backend/mxcad`、`backend/mxcadserver`、mxcad-app wasm 均为 **20261227 试用包**（试用期 600 天）。到期表现：转换/内核拒绝工作。续期办法与三包配套替换规则见 [二开教程.md](./二开教程.md) 第 8 节。
-
 ## 二开入口
 
 完整机制说明、二次开发指南（自定义命令 / 改 UI / 加服务端接口 / 扩展 IPC）、契约清单、FAQ 见 **[二开教程.md](./二开教程.md)**。

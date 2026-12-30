@@ -5,5 +5,6 @@ node_modules/
 /workspace/
 /backend/mxcad/bin/mxcadassembly.exe
 /backend/mxcad/bin/mxcad_ini.json
+/backend/mxcad/bin/_trial.mxweb
 *.log
 .history/

@@ -1,9 +1,9 @@
 // 桌面壳主进程：内置服务(1337)生命周期 + app:// 协议 + 文件关联四路打开 + 冒烟台架。
 // 功能链分工：打开/另存/打印/裁剪走内置服务原生链；壳层只做 OS 集成与引擎直调增强。
-import { app, BrowserWindow, ipcMain, dialog, session, type OpenDialogOptions } from "electron";
+import { app, BrowserWindow, ipcMain, session } from "electron";
 import path from "node:path";
 import fs from "node:fs";
-import { Ipc, type OpenDwgLocalResult, type WinControlAction } from "@common/ipc";
+import { Ipc, type WinControlAction } from "@common/ipc";
 import { registerPrivilegedSchemes, serveAppProtocol } from "./protocol";
 import { cadServer } from "./services/cadServer";
 import { runConvert, ensureDir } from "./services/converter";
@@ -121,18 +121,6 @@ async function openDocPath(srcPath: string): Promise<{ ok: boolean; error?: stri
   }
 }
 
-ipcMain.handle(Ipc.OpenDwgLocal, async (): Promise<OpenDwgLocalResult> => {
-  const opts: OpenDialogOptions = {
-    title: "打开图纸",
-    properties: ["openFile"],
-    filters: [{ name: "CAD 图纸", extensions: ["dwg", "dxf", "mxweb"] }],
-  };
-  const r = win ? await dialog.showOpenDialog(win, opts) : await dialog.showOpenDialog(opts);
-  if (r.canceled || !r.filePaths[0]) return { ok: false, canceled: true };
-  const o = await openDocPath(r.filePaths[0]);
-  return o.ok ? { ok: true, name: path.basename(r.filePaths[0]) } : { ok: false, error: o.error };
-});
-
 ipcMain.handle(Ipc.AppMeta, () => ({
   dev: isDev,
   serverPort: cadServer.port,
@@ -148,6 +136,17 @@ ipcMain.handle(Ipc.WinControl, (_e, action: WinControlAction): boolean => {
   else if (action === "close") win.close();
   else return false;
   return win.isMaximized();
+});
+
+// 调试控制台：渲染层命令 Mx_DevTools 经桥回落主进程，切换 DevTools 开/关
+// （原桌面工程 MxCADAppElectron 的 Mx_debug -> debugTools -> debug.tools 同型实现；
+// 本项目因 mxcad-app 包内置 Mx_debug 空命令（web 构建），命令名定为 Mx_DevTools 避让）
+ipcMain.handle(Ipc.DebugTools, (): boolean => {
+  if (!win || win.isDestroyed()) return false;
+  const wc = win.webContents;
+  if (wc.isDevToolsOpened()) wc.closeDevTools();
+  else wc.openDevTools();
+  return wc.isDevToolsOpened();
 });
 
 async function createWindow(): Promise<void> {

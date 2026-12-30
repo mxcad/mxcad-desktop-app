@@ -1,5 +1,6 @@
 // 渲染层：mxcad-app 完整 CAD 应用（web 形态，服务链原生可用）。
 // 这里只加两样东西：冒烟桥 __mxTest（主进程自动化用）与桌面便利命令（系统对话框打开本地图纸）。
+import "./ui-config-preload"; // 必须最先：预写自定义 UI 配置（见该文件注释）
 import "mxcad-app/style";
 import { MxCADView } from "mxcad-app";
 import { MxCpp } from "mxcad";
@@ -51,18 +52,26 @@ window.__mxTest = {
 };
 
 // 完整 CAD 应用（mxcad-app 内置 mxcad/mxdraw wasm 核心）
-new MxCADView().create();
+const mxcadView = new MxCADView();
+mxcadView.create();
+const mxcadObj = mxcadView.mxcad;
 
 // 自绘窗口三钮：注入到标题行功能按钮组之后（官方桌面分支同型排布）
 setupWindowButtons();
 
-// 顶栏"打开DWG(本地)"按钮：走壳层系统对话框 + 本地引擎转换 + 直接打开。
-// （内建"打开文件"入口保持原生 webuploader -> 内置服务上传链，未做任何接管）
-MxFun.addCommand("Mx_OpenLocalDwg", async () => {
-  const r = await window.MxCadHost?.openDwgLocal();
-  if (!r) {
-    MxFun.acutPrintf("桌面壳桥不可用（仅 Electron 内可用）");
-    return;
-  }
-  if (!r.ok && !r.canceled) MxFun.acutPrintf("打开失败：" + (r.error || "未知错误"));
+// 命令注册时机走官方形态：MxCADView 的 mxcad 对象监听 "init"，init 事件后注册所有命令
+mxcadObj.on("init", () => {
+  console.log("mx:init");
+
+  // 注册所有命令
+  // 调试命令：命令行输入 Mx_DevTools 切换 DevTools（原桌面工程 MxCADAppElectron 同型实现：
+  // 渲染层命令 -> 壳层桥 debugTools -> 主进程 handle 开/关 webContents DevTools）
+  // 注意：名字不能用 Mx_debug —— mxcad-app 包内置同名空命令（web 构建），会在 init 之后覆盖外层注册
+  MxFun.addCommand("Mx_DevTools", async () => {
+    if (!window.MxCadHost) {
+      MxFun.acutPrintf("桌面壳桥不可用（仅 Electron 内可用）");
+      return;
+    }
+    await window.MxCadHost.debugTools();
+  });
 });

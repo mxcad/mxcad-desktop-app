@@ -2,7 +2,8 @@
 // 构建后清理 dist/mxcadAppAssets：
 // 1) 删除 mxcad-app 预压缩 *.gz —— app:// 协议与 1337 服务都不做 gzip 内容协商，纯属安装包死重；
 //    （插件选项 enableCompressedAssets 存在 `|| true` 缺陷，传 false 也关不掉，只能在产物侧裁）
-// 2) 删除未启用的 wasm 变体（isWasmSt:true 运行只加载 2d-st）：2d / 2d-x64 / 2d-x64-st
+// 2) 仅当 vite.config 声明 isWasmSt:true（当前单线程模式）时，删除未启用的 wasm 变体；
+//    模式一旦改变（用 2d / x64），此守卫自动停止裁剪，源与包内变体始终保留。
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -31,13 +32,17 @@ function walk(dir) {
 walk(assets);
 
 const wasmDir = path.join(assets, "wasm");
+const stMode = fs.existsSync(path.join(root, "vite.config.ts")) &&
+  /isWasmSt:\s*true/.test(fs.readFileSync(path.join(root, "vite.config.ts"), "utf8"));
 let dirs = 0;
-for (const v of ["2d", "2d-x64", "2d-x64-st"]) {
-  const p = path.join(wasmDir, v);
-  if (fs.existsSync(p)) {
-    bytes += dirSize(p);
-    fs.rmSync(p, { recursive: true, force: true });
-    dirs++;
+if (stMode && fs.existsSync(path.join(wasmDir, "2d-st"))) {
+  for (const v of ["2d", "2d-x64", "2d-x64-st"]) {
+    const p = path.join(wasmDir, v);
+    if (fs.existsSync(p)) {
+      bytes += dirSize(p);
+      fs.rmSync(p, { recursive: true, force: true });
+      dirs++;
+    }
   }
 }
 

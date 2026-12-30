@@ -11,14 +11,14 @@
 | 内置 1337 服务 | `backend/mxcadserver/`（运行）+ `backend/mxcadserver_src_tsweb/`（源码） | 前端服务链（上传/转 mxweb/存 dwg/打印 PDF/裁剪…），Electron 自动拉起与回收 |
 | 本地转换引擎 | `backend/mxcad/`（mxcadassembly.exe + fonts） | dwg/dxf → mxweb 本地转换，无需任何外部服务 |
 
-用户拿到的安装包**不需要任何外部部署的服务端**：桌面端启动时用**系统 Node.js** 自动在本机拉起 1337 服务（端口被占自动协商 1337–1351），mxcad-app 前端对其调用零感知、零接管。
+用户拿到的安装包**不需要任何外部部署的服务端，也不需要用户装 Node**：桌面端启动时用 **Electron 内嵌的 Node**（自身 exe + `ELECTRON_RUN_AS_NODE`）自动在本机拉起 1337 服务（端口被占自动协商 1337–1351），mxcad-app 前端对其调用零感知、零接管。
 
-> 目标机器前置要求：安装 Node.js（≥18）；未安装时应用会在日志中明确提示（也可用环境变量 `MX_NODE_EXE` 指定 node 路径）。
+> 前置要求只在开发/打包机器：Node.js ≥18（工具链 + 开发态内置服务）；开发态可用环境变量 `MX_NODE_EXE` 指定 node 路径。
 
 ## 快速上手
 
 ```bash
-node --version       # 前置：系统 Node.js ≥18（工程构建与内置服务共用）
+node --version       # 前置（仅开发/打包机器）：Node.js ≥18；最终用户安装包无需装 Node
 npm install          # 安装依赖（含 electron，慢可走镜像，见教程）
 npm run check:trial  # 试用自检：转换引擎 code:0 即可开工
 npm run dev          # 开发模式（http://localhost:5183，Electron 窗口自动弹出）

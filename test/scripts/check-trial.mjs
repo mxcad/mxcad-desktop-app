@@ -8,7 +8,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
-const dir = path.resolve(root, "backend", "mxcad");
+const dir = path.resolve(root, "backend", "mxcad", "bin");
 const exe = path.join(dir, "mxcadassembly.exe");
 const payload =
   "[" +

@@ -3,4 +3,7 @@ node_modules/
 /dist-electron/
 /release/
 /workspace/
+/backend/mxcad/bin/mxcadassembly.exe
+/backend/mxcad/bin/mxcad_ini.json
 *.log
+.history/

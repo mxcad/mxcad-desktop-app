@@ -1,4 +1,7 @@
 node_modules/
+/tools/nodejs/
+/tools/git/
+/tools/caches/
 /dist/
 /dist-electron/
 /release/

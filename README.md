@@ -2,6 +2,15 @@
 
 基于 **mxcad-app（npm 最新版）** 的本地桌面 CAD 完整工程：Electron(TS) 壳 + 内置 1337 服务 + 内置转换引擎，开箱即可二开、打包出**离线可直接使用**的桌面 CAD。
 
+## 🚀 新机器部署（推荐入口，离线免装环境）
+
+clone 本仓库后**不联网、不跑 npm install**，下载两个预置包并用自带 `tools\7zip` 解压合并，即可编译打包：
+
+- 离线依赖资源包（150 MB，含全部 node_modules + 便携 Node + NSIS 工具链）：<https://aicad.mxdraw3d.com/downland/mxcad-offline-resource.7z>
+- 本地转换引擎（13 MB）：<https://aicad.mxdraw3d.com/downland/mxcadassembly.zip>
+
+**完整图文步骤见 [快速开始.md](./快速开始.md)**（下载 → 解压到指定位置 → 自检 → `scripts\dist.cmd` 出安装包）。
+
 ## 四件套（全部同批试用包，版本匹配）
 
 | 部件 | 位置 | 作用 |

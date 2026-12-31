@@ -4,7 +4,7 @@ import "./ui-config-preload"; // 必须最先：预写自定义 UI 配置（见�
 import "mxcad-app/style";
 import { MxCADView } from "mxcad-app";
 import { MxCpp } from "mxcad";
-import { MxFun } from "mxdraw";
+import { MxFun, MxType } from "mxdraw";
 import { setupWindowButtons } from "./window-buttons";
 
 // 冒烟桥：先于 create() 定义，create 抛错也能暴露诊断入口；主进程 executeJavaScript 依赖它
@@ -64,14 +64,19 @@ mxcadObj.on("init", () => {
   console.log("mx:init");
 
   // 注册所有命令
-  // 调试命令：命令行输入 Mx_DevTools 切换 DevTools（原桌面工程 MxCADAppElectron 同型实现：
+  // 调试命令：命令行输入 Mx_debug 切换 DevTools（原桌面工程 MxCADAppElectron 同型实现：
   // 渲染层命令 -> 壳层桥 debugTools -> 主进程 handle 开/关 webContents DevTools）
-  // 注意：名字不能用 Mx_debug —— mxcad-app 包内置同名空命令（web 构建），会在 init 之后覆盖外层注册
-  MxFun.addCommand("Mx_DevTools", async () => {
-    if (!window.MxCadHost) {
-      MxFun.acutPrintf("桌面壳桥不可用（仅 Electron 内可用）");
-      return;
-    }
-    await window.MxCadHost.debugTools();
-  });
+  // 带 MCRX_DISABLE_OVERWRITING 标志注册：本注册发生在 init 回调（先于 mxcad-app 包内置命令注册），
+  // 保护标志使包内置的同名空壳命令（web 构建）后续无法覆盖本实现
+  MxFun.addCommand(
+    "Mx_debug",
+    async () => {
+      if (!window.MxCadHost) {
+        MxFun.acutPrintf("桌面壳桥不可用（仅 Electron 内可用）");
+        return;
+      }
+      await window.MxCadHost.debugTools();
+    },
+    MxType.MxCommandFlag.MCRX_DISABLE_OVERWRITING
+  );
 });

@@ -138,9 +138,9 @@ ipcMain.handle(Ipc.WinControl, (_e, action: WinControlAction): boolean => {
   return win.isMaximized();
 });
 
-// 调试控制台：渲染层命令 Mx_DevTools 经桥回落主进程，切换 DevTools 开/关
+// 调试控制台：渲染层命令 Mx_debug 经桥回落主进程，切换 DevTools 开/关
 // （原桌面工程 MxCADAppElectron 的 Mx_debug -> debugTools -> debug.tools 同型实现；
-// 本项目因 mxcad-app 包内置 Mx_debug 空命令（web 构建），命令名定为 Mx_DevTools 避让）
+// 渲染层注册带 MCRX_DISABLE_OVERWRITING 标志，防 mxcad-app 包内置同名空壳命令覆盖）
 ipcMain.handle(Ipc.DebugTools, (): boolean => {
   if (!win || win.isDestroyed()) return false;
   const wc = win.webContents;

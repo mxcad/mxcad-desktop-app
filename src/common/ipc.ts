@@ -4,7 +4,7 @@ export const Ipc = {
   AppMeta: "mxcad:app-meta",
   /** 窗口控制（渲染层自绘窗钮 -> 主进程，官方桌面分支同型） */
   WinControl: "mxcad:win-control",
-  /** 调试控制台：切换 DevTools 开/关（命令 Mx_DevTools，原桌面工程 debugTools 同型） */
+  /** 调试控制台：切换 DevTools 开/关（命令 Mx_debug，原桌面工程 debugTools 同型） */
   DebugTools: "mxcad:debug-tools",
   /** 最大化状态变化（主进程 -> 渲染层，保持 maximize/restore 图标同步） */
   WinStateChanged: "mxcad:win-state",
